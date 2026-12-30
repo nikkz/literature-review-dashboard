@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative AI and Employee Creativity: Literature Review</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  tr.paper:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #4f46e5; outline-offset: 2px; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<header class="bg-slate-900 text-white">
+  <div class="mx-auto max-w-6xl px-5 py-10">
+    <p class="text-indigo-300 text-sm">Business Informatics literature review, 2023–2026</p>
+    <h1 class="mt-2 text-3xl md:text-4xl font-semibold leading-tight max-w-4xl">Does using generative AI improve employee creativity and innovation in organizations?</h1>
+    <p class="mt-4 max-w-3xl text-slate-300">Mostly yes, but conditionally. The gains depend on how people use the tool, and may reverse when use turns into dependence.</p>
+  </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-5 py-8 space-y-10">
+
+  <section aria-label="Key figures" class="grid grid-cols-2 lg:grid-cols-5 gap-4" id="kpis"></section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="bg-white rounded-lg border border-slate-200 p-5 lg:col-span-2">
+      <h2 class="text-lg font-semibold">PRISMA funnel: from 195 records to 7 studies</h2>
+      <div class="relative h-64 mt-3"><canvas id="funnel" role="img" aria-label="Records identified 195, unique 186, abstracts screened 48, full texts sought 19, studies included 7"></canvas></div>
+      <p class="text-sm text-slate-600 mt-3">9 duplicates removed; 138 records excluded on title; 29 excluded on abstract; 12 full texts not retrieved (11 behind a paywall, 1 page unavailable).</p>
+    </div>
+    <div class="bg-white rounded-lg border border-slate-200 p-5">
+      <h2 class="text-lg font-semibold">Unique records by publication year</h2>
+      <div class="relative h-64 mt-3"><canvas id="years" role="img" aria-label="2023: 8, 2024: 30, 2025: 51, 2026: 97"></canvas></div>
+      <p class="text-sm text-slate-600 mt-3">All 186 unique records.</p>
+    </div>
+    <div class="bg-white rounded-lg border border-slate-200 p-5">
+      <h2 class="text-lg font-semibold">Study design of the 7 included papers</h2>
+      <div class="relative h-64 mt-3"><canvas id="design" role="img" aria-label="Cross-sectional survey 3, time-lagged survey 2, field experiment 1, corporate ideation comparison 1"></canvas></div>
+      <p class="text-sm text-slate-600 mt-3">Only one study randomly assigned employees to AI use.</p>
+    </div>
+  </section>
+
+  <section class="bg-white rounded-lg border border-slate-200 p-5">
+    <h2 class="text-lg font-semibold">Evidence check: Consensus Meter</h2>
+    <p class="text-sm text-slate-600 mt-1">Question: Does using generative AI improve employee creativity? (15 papers, 30 December 2026)</p>
+    <div class="flex h-9 mt-4 gap-0.5 text-white text-sm font-semibold" role="img" aria-label="Yes 67 percent, 10 papers. Mixed 33 percent, 5 papers. Possibly 0 percent. No 0 percent.">
+      <div class="bg-emerald-700 rounded-l flex items-center px-3" style="width:67%">Yes 67%</div>
+      <div class="bg-slate-600 rounded-r flex items-center px-3" style="width:33%">Mixed 33%</div>
+    </div>
+    <p class="text-sm text-slate-600 mt-3 max-w-3xl">10 papers were classed as yes and 5 as mixed; none as possibly or no. This is an automated classification of a separate set of papers, so it supports the synthesis below but is not part of the PRISMA counts.</p>
+  </section>
+
+  <section class="bg-white rounded-lg border border-slate-200 p-5">
+    <h2 class="text-lg font-semibold">Literature matrix</h2>
+    <p class="text-sm text-slate-600 mt-1">Select a paper to open its DOI in a new tab.</p>
+    <div class="flex flex-col md:flex-row gap-3 mt-4">
+      <label class="flex-1 text-sm">Search
+        <input id="q" type="search" placeholder="Author, method, finding" class="mt-1 block w-full rounded border border-slate-400 px-3 py-2 text-base"></label>
+      <label class="text-sm">Design
+        <select id="fd" class="mt-1 block w-full rounded border border-slate-400 px-3 py-2 text-base bg-white"><option value="">All designs</option></select></label>
+      <label class="text-sm">Result
+        <select id="fr" class="mt-1 block w-full rounded border border-slate-400 px-3 py-2 text-base bg-white"><option value="">All results</option></select></label>
+    </div>
+    <p id="count" aria-live="polite" class="text-sm text-slate-600 mt-3"></p>
+    <div class="overflow-x-auto mt-2">
+      <table class="w-full text-sm text-left min-w-[900px]">
+        <thead class="border-b-2 border-slate-300 text-slate-700"><tr>
+          <th class="py-2 pr-4">Study</th><th class="py-2 pr-4">Design and sample</th><th class="py-2 pr-4">AI use</th><th class="py-2 pr-4">Creativity measure</th><th class="py-2 pr-4">Key quantitative finding</th><th class="py-2">Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-semibold">Synthesis &amp; Research Gaps</h2>
+    <p class="mt-4 max-w-3xl leading-relaxed">Organizational evidence indicates that generative AI has the potential to enhance employee creativity, albeit under specific conditions. In the only randomized field experiment reviewed, access to ChatGPT increased supervisor-rated creativity, and the associated gain in cognitive resources was observed predominantly among employees with stronger metacognitive strategies (Sun et al., 2025). Survey studies also report positive associations with creative thinking, creativity, and innovation performance (Li &amp; Li, 2026; Teng et al., 2026; Zhang et al., 2026). Several findings complicate this understanding. Wang and Shi (2026) identified no significant direct association within construction firms, only an indirect relationship through knowledge sharing, whereas Chai and Zeng (2026) reported an inverted U-shaped relationship between AI dependence and innovation performance. At the level of individual ideas, AI-generated ideas were rated higher in novelty, whereas experts generated a greater number of the most feasible ideas (Eisenreich et al., 2024). These differences are partly attributable to the constructs measured, as access, frequency of use, and dependence are distinct. Given that five of the seven studies rely on self-reported outcomes, causal claims remain premature.</p>
+
+    <h3 class="text-xl font-semibold mt-8">Where the authors disagree</h3>
+    <div class="grid md:grid-cols-3 gap-5 mt-3">
+      <div class="bg-white border border-slate-200 rounded-lg p-5"><h4 class="font-semibold">Direct effect or none?</h4><p class="mt-2 text-sm leading-relaxed">Sun et al. (2025) report a large gain in supervisor-rated creativity (d = 1.25). Wang and Shi (2026) find no significant direct path (β = 0.083, p = .256). The first tests assigned access in consulting; the second surveys self-reported use in construction.</p></div>
+      <div class="bg-white border border-slate-200 rounded-lg p-5"><h4 class="font-semibold">Is more use better?</h4><p class="mt-2 text-sm leading-relaxed">Teng et al. (2026) model a linear positive relationship. Chai and Zeng (2026) find innovation falling once dependence passes a turning point of 3.45. Zhang et al. (2026) show both at once: use helps overall, while tolerance, a dimension of addiction, hurts.</p></div>
+      <div class="bg-white border border-slate-200 rounded-lg p-5"><h4 class="font-semibold">Does human plus AI win?</h4><p class="mt-2 text-sm leading-relaxed">Sun et al. (2025) find that people assisted by AI do better. In Eisenreich et al. (2024), experts shown AI ideas first performed worst on ideas that were both novel and valuable, and reported lower motivation.</p></div>
+    </div>
+
+    <h3 class="text-xl font-semibold mt-8">Three gaps for Business Informatics</h3>
+    <ol class="mt-3 space-y-5 max-w-3xl list-decimal pl-6 marker:font-semibold marker:text-indigo-700">
+      <li class="pl-2"><strong>Long-term effects measured with system data.</strong> Li and Li (2026), Teng et al. (2026) and Zhang et al. (2026) all call for usage logs to replace self-reports. Only Sun et al. (2025) used them, to confirm that employees had used ChatGPT, over about eight days in one firm. No included study links enterprise usage logs to independently rated creativity over months.</li>
+      <li class="pl-2"><strong>Workflow design in IT and knowledge work.</strong> Eisenreich et al. (2024) tested several human and AI combinations, but only for early ideation in one company, and Li and Li (2026) propose randomly assigning teams to different types of AI use. No included study does this for tasks such as requirements analysis or process redesign.</li>
+      <li class="pl-2"><strong>Governance of dependence.</strong> Chai and Zeng (2026) and Zhang et al. (2026) link dependence or tolerance to weaker outcomes, and Chai and Zeng note that four-week intervals may miss how dependence develops. No included study tests an organizational response such as usage policy, interface prompts or training.</li>
+    </ol>
+  </section>
+
+  <section class="bg-white rounded-lg border border-slate-200 p-5">
+    <h2 class="text-lg font-semibold">Method and transparency</h2>
+    <div class="mt-3 space-y-3 text-sm leading-relaxed max-w-3xl">
+      <p><strong>Sources (searched 30 December 2026):</strong> OpenAlex, 185 records (title and abstract; 2023–2026; English journal articles; core sources). PubMed, 10 records (title and abstract; 2023–2026; English).</p>
+      <p><strong>Query:</strong> <code class="break-words text-indigo-800">("generative AI" OR "large language model" OR "ChatGPT") AND ("creativity" OR "idea generation" OR "innovative behavior" OR "innovation performance") AND ("employee" OR "workplace" OR "knowledge work" OR "organization")</code></p>
+      <p><strong>Included if:</strong> the study was empirical, examined actual use of generative AI at work, and measured creativity or innovation at the level of the person or the idea.</p>
+      <p><strong>Citation tracking:</strong> a ResearchRabbit network was built from the seven included studies, and two papers outside the search results were added. Jia et al. (2024) is cited by 11 of the 19 eligible studies and is a common reference point for research on AI and employee creativity. Doshi and Hauser (2024), cited by 6, shows that individual gains can reduce collective diversity, an effect the seven studies do not test. Both provide context and are not counted among the seven.</p>
+      <p><strong>Extraction check:</strong> study details were extracted from the papers and compared with a separate Elicit extraction table.</p>
+      <p><strong>Full-text analysis:</strong> the seven PDFs were analyzed in NotebookLM for contradictions and gaps, and its quotations were checked against the original papers. Three errors in its answers were found and corrected: a missing minus sign (Zhang et al., tolerance), partial mediation described as full (Li and Li), and a claim that no study used usage logs (Sun et al. did).</p>
+      <p><strong>Limitations:</strong> only studies with accessible full text were included, and most samples come from China. Searching, screening, data extraction and drafting were AI-assisted (Claude), and the synthesis was language-edited with Paperpal.</p>
+    </div>
+  </section>
+
+  <details class="bg-white rounded-lg border border-slate-200 p-5">
+    <summary class="text-lg font-semibold cursor-pointer">APA 7th Bibliography</summary>
+    <div id="bib" class="mt-4 space-y-3 text-sm leading-relaxed max-w-4xl"></div>
+  </details>
+</main>
+
+<script>
+const papers = [
+ {s:"Sun et al. (2025)", d:"Field experiment", n:"250 employees at a technology consulting firm, China; random assignment, about 8 days", a:"ChatGPT account or none", m:"Supervisor ratings; external ratings of novelty and usefulness", f:"Supervisor-rated creativity 4.14 vs 3.05 (d = 1.25, p < .001); external novelty d = 0.35, p = .006", r:"Positive", doi:"10.1037/apl0001296"},
+ {s:"Eisenreich et al. (2024)", d:"Corporate ideation comparison", n:"146 ideas in 5 conditions, BSH Home Appliances; 5 expert raters", a:"ChatGPT-4 alone, with refinement prompts, with literature input, or shown to experts", m:"Expert ratings of novelty, value and feasibility", f:"Mean novelty 3.13 (AI) vs 2.73 (experts); novelty and feasibility correlate at −0.41", r:"Mixed", doi:"10.1016/j.technovation.2024.103123"},
+ {s:"Li & Li (2026)", d:"Time-lagged survey", n:"381 employees in knowledge-intensive firms, China; 3 waves", a:"Exploitative and exploratory use, self-reported", m:"Self-reported incremental and radical creativity", f:"Exploitative use → incremental β = 0.367; exploratory use → radical β = 0.319 (both p < .001)", r:"Positive", doi:"10.3389/fpsyg.2026.1827568"},
+ {s:"Teng et al. (2026)", d:"Cross-sectional survey", n:"612 knowledge workers", a:"Frequency of use at work, self-reported", m:"Self-reported innovative work behavior", f:"Direct β = 0.115 (p = .015); total indirect β = 0.309, or 72.9% of the total effect", r:"Positive", doi:"10.3389/fpsyg.2026.1923950"},
+ {s:"Zhang et al. (2026)", d:"Cross-sectional survey", n:"194 knowledge workers, China", a:"Use and addiction (withdrawal, tolerance), self-reported", m:"Self-reported creative thinking", f:"Use → creative thinking 0.177 (p < .01); tolerance → creative thinking −0.255 (p < .05)", r:"Mixed", doi:"10.1016/j.actpsy.2026.107324"},
+ {s:"Chai & Zeng (2026)", d:"Time-lagged survey", n:"Study 3: 342 employees in 7 firms, China; 3 waves, after interviews and scale development", a:"Dependence on generative AI, 20-item scale", m:"Self-reported innovation performance", f:"Inverted U: squared term B = −0.45 (p < .001); turning point 3.45", r:"Mixed", doi:"10.1186/s40359-026-05530-1"},
+ {s:"Wang & Shi (2026)", d:"Cross-sectional survey", n:"268 construction employees, China", a:"Use of text-based AI tools, self-reported", m:"Self-reported creativity", f:"Direct β = 0.083 (p = .256); indirect β = 0.102 through each of explicit and tacit knowledge sharing", r:"No direct effect", doi:"10.3390/buildings16101994"}
+];
+const bib = [
+ ["Chai, M., & Zeng, Q. (2026). The double-edged sword of generative AI dependence: Scale development and its curvilinear impact on employee innovation. <i>BMC Psychology, 14</i>(1), Article 1748.","10.1186/s40359-026-05530-1"],
+ ["Doshi, A. R., & Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. <i>Science Advances, 10</i>(28), Article eadn5290.","10.1126/sciadv.adn5290"],
+ ["Eisenreich, A., Just, J., Gimenez-Jimenez, D., & Füller, J. (2024). Revolution or inflated expectations? Exploring the impact of generative AI on ideation in a practical sustainability context. <i>Technovation, 138</i>, Article 103123.","10.1016/j.technovation.2024.103123"],
+ ["Jia, N., Luo, X., Fang, Z., & Liao, C. (2024). When and how artificial intelligence augments employee creativity. <i>Academy of Management Journal, 67</i>(1), 5–32.","10.5465/amj.2022.0426"],
+ ["Li, Q., & Li, S. (2026). The impact of generative artificial intelligence (GenAI) usage patterns on employee creativity. <i>Frontiers in Psychology, 17</i>, Article 1827568.","10.3389/fpsyg.2026.1827568"],
+ ["Sun, S., Li, Z. A., Foo, M.-D., Zhou, J., & Lu, J. G. (2025). How and for whom using generative AI affects creativity: A field experiment. <i>Journal of Applied Psychology, 110</i>(12), 1561–1573.","10.1037/apl0001296"],
+ ["Teng, D., Shen, Y., Yuan, R., & Wang, W. (2026). Generative AI usage and employee innovation performance: The chain mediation mechanism of resource acquisition, integration, and activation. <i>Frontiers in Psychology, 17</i>, Article 1923950.","10.3389/fpsyg.2026.1923950"],
+ ["Wang, S., & Shi, T. (2026). Exploring the relationship between generative AI and employee creativity in construction firms: A hybrid PLS-SEM, IPMA, and fsQCA approach. <i>Buildings, 16</i>(10), Article 1994.","10.3390/buildings16101994"],
+ ["Zhang, W., Zhang, X., Li, F., Zeng, X., & Wu, J. (2026). Cognitive gains and addictive losses: The double-edged sword of generative AI on employee creative thinking. <i>Acta Psychologica, 268</i>, Article 107324.","10.1016/j.actpsy.2026.107324"]
+];
+const $ = id => document.getElementById(id);
+$("kpis").innerHTML = [["195","records identified"],["186","unique records"],["48","abstracts screened"],["19","full texts sought"],["7","studies included"]]
+  .map(([v,l],i)=>`<div class="rounded-lg border p-4 ${i===4?"bg-emerald-50 border-emerald-300":"bg-white border-slate-200"}"><div class="text-3xl font-semibold">${v}</div><div class="text-sm text-slate-600 mt-1">${l}</div></div>`).join("");
+$("bib").innerHTML = bib.map(([t,d])=>`<p class="pl-8 -indent-8">${t} <a class="text-indigo-700 underline break-all" target="_blank" rel="noopener" href="https://doi.org/${d}">https://doi.org/${d}</a></p>`).join("");
+const opts=(id,k)=>[...new Set(papers.map(p=>p[k]))].sort().forEach(v=>$(id).add(new Option(v,v)));
+opts("fd","d"); opts("fr","r");
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const tone={"Positive":"bg-emerald-100 text-emerald-900","Mixed":"bg-indigo-100 text-indigo-900","No direct effect":"bg-slate-200 text-slate-900"};
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const v=papers.filter(p=>(!$("fd").value||p.d===$("fd").value)&&(!$("fr").value||p.r===$("fr").value)&&Object.values(p).join(" ").toLowerCase().includes(q));
+  $("count").textContent=v.length?`Showing ${v.length} of ${papers.length} studies`:"No studies match. Clear the search or change a filter.";
+  $("rows").innerHTML=v.map(p=>`<tr class="paper border-b border-slate-200 align-top cursor-pointer hover:bg-indigo-50" data-doi="${p.doi}">
+   <td class="py-3 pr-4"><a class="font-semibold text-indigo-700 underline" target="_blank" rel="noopener" href="https://doi.org/${p.doi}">${esc(p.s)}</a></td>
+   <td class="py-3 pr-4"><span class="font-medium">${p.d}.</span> ${esc(p.n)}</td><td class="py-3 pr-4">${esc(p.a)}</td><td class="py-3 pr-4">${esc(p.m)}</td><td class="py-3 pr-4">${esc(p.f)}</td>
+   <td class="py-3"><span class="inline-block whitespace-nowrap rounded px-2 py-1 text-xs font-medium ${tone[p.r]}">${p.r}</span></td></tr>`).join("");
+}
+["q","fd","fr"].forEach(i=>$(i).addEventListener("input",render)); render();
+$("rows").addEventListener("click",e=>{ if(e.target.closest("a"))return; const r=e.target.closest("tr"); if(r&&!String(getSelection()))window.open("https://doi.org/"+r.dataset.doi,"_blank","noopener"); });
+
+if(window.Chart){
+  Chart.defaults.font.family='"Segoe UI", system-ui, sans-serif'; Chart.defaults.font.size=13; Chart.defaults.color="#475569";
+  const labels={id:"labels",afterDatasetsDraw(c){ if(c.config.type!=="bar")return; const x=c.ctx,h=c.options.indexAxis==="y"; x.save(); x.fillStyle="#1e293b"; x.font='600 13px "Segoe UI", system-ui, sans-serif';
+    c.getDatasetMeta(0).data.forEach((b,i)=>{ x.textAlign=h?"left":"center"; x.textBaseline=h?"middle":"bottom"; x.fillText(c.data.datasets[0].data[i],h?b.x+6:b.x,h?b.y:b.y-4); }); x.restore(); }};
+  const bar=(id,l,d,col,h)=>new Chart($(id),{type:"bar",plugins:[labels],data:{labels:l,datasets:[{data:d,backgroundColor:col,borderRadius:4,maxBarThickness:h?26:56}]},
+    options:{indexAxis:h?"y":"x",maintainAspectRatio:false,layout:{padding:h?{right:36}:{top:22}},plugins:{legend:{display:false}},
+    scales:h?{x:{display:false,beginAtZero:true},y:{grid:{display:false},border:{display:false}}}:{y:{display:false,beginAtZero:true},x:{grid:{display:false}}}}});
+  bar("funnel",["Identified","Unique","Abstracts screened","Full texts sought","Included"],[195,186,48,19,7],["#4f46e5","#4f46e5","#4f46e5","#4f46e5","#059669"],true);
+  bar("years",["2023","2024","2025","2026"],[8,30,51,97],"#4f46e5",false);
+  new Chart($("design"),{type:"doughnut",data:{labels:["Cross-sectional survey (3)","Time-lagged survey (2)","Field experiment (1)","Corporate ideation comparison (1)"],datasets:[{data:[3,2,1,1],backgroundColor:["#4f46e5","#059669","#d97706","#0ea5e9"],borderColor:"#fff",borderWidth:2}]},
+    options:{maintainAspectRatio:false,cutout:"60%",plugins:{legend:{position:innerWidth<640?"bottom":"right",labels:{boxWidth:12,padding:12}},tooltip:{callbacks:{label:c=>" "+c.label}}}}});
+}
+</script>
+</body>
+</html>
